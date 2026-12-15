@@ -106,5 +106,7 @@ fn main() {
     if target_os == "android" {
         build_android_ifaddrs();
     }
+    println!("cargo:rerun-if-env-changed=RENDEZVOUS_SERVER");
+    println!("cargo:rerun-if-env-changed=RS_PUB_KEY");
     println!("cargo:rerun-if-changed=build.rs");
 }

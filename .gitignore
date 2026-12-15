@@ -61,3 +61,8 @@ flutter/web/
 # Local git worktrees
 .worktrees/
 flutter/*.sh
+!/logo-multinet.png
+!/flutter/assets/icon.png
+!/flutter/assets/logo.png
+!/flutter/assets/logo_light.png
+!/flutter/assets/logo_dark.png

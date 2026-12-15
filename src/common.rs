@@ -1231,6 +1231,35 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
     result
 }
 
+pub const DISPLAY_APP_NAME: &str = "Multinet Remote Desktop";
+pub const DEFAULT_RENDEZVOUS_SERVER: &str = match option_env!("RENDEZVOUS_SERVER") {
+    Some(v) => v,
+    None => "TU_DOMINIO_O_IP",
+};
+pub const DEFAULT_RS_PUB_KEY: &str = match option_env!("RS_PUB_KEY") {
+    Some(v) => v,
+    None => "TU_CLAVE_PUBLICA",
+};
+
+#[inline]
+pub fn get_default_rs_pub_key() -> &'static str {
+    if !DEFAULT_RS_PUB_KEY.is_empty() {
+        DEFAULT_RS_PUB_KEY
+    } else {
+        config::RS_PUB_KEY
+    }
+}
+
+#[inline]
+pub fn get_display_app_name() -> String {
+    let app_name = get_app_name();
+    if app_name == "RustDesk" {
+        DISPLAY_APP_NAME.to_owned()
+    } else {
+        app_name
+    }
+}
+
 #[inline]
 pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()
@@ -2181,7 +2210,7 @@ pub async fn get_key(sync: bool) -> String {
         options.remove("key").unwrap_or_default()
     };
     if key.is_empty() {
-        key = config::RS_PUB_KEY.to_owned();
+        key = get_default_rs_pub_key().to_owned();
     }
     key
 }
@@ -2516,6 +2545,19 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    if !DEFAULT_RENDEZVOUS_SERVER.is_empty() {
+        *config::PROD_RENDEZVOUS_SERVER.write().unwrap() = DEFAULT_RENDEZVOUS_SERVER.to_owned();
+        config::DEFAULT_SETTINGS.write().unwrap().insert(
+            "custom-rendezvous-server".to_owned(),
+            DEFAULT_RENDEZVOUS_SERVER.to_owned(),
+        );
+    }
+    if !DEFAULT_RS_PUB_KEY.is_empty() {
+        config::DEFAULT_SETTINGS
+            .write()
+            .unwrap()
+            .insert("key".to_owned(), DEFAULT_RS_PUB_KEY.to_owned());
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

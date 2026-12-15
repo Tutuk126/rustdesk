@@ -3084,8 +3084,15 @@ int versionCmp(String v1, String v2) {
   return bind.versionToNumber(v: v1) - bind.versionToNumber(v: v2);
 }
 
-String getWindowName({WindowType? overrideType}) {
+const String kDisplayAppName = 'Multinet Remote Desktop';
+
+String getDisplayAppName() {
   final name = bind.mainGetAppNameSync();
+  return name == 'RustDesk' ? kDisplayAppName : name;
+}
+
+String getWindowName({WindowType? overrideType}) {
+  final name = getDisplayAppName();
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;
