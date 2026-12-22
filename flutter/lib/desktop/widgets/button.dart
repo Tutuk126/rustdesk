@@ -52,19 +52,23 @@ class _ButtonState extends State<Button> {
                 padding: EdgeInsets.all(widget.padding ?? 4.5),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: pressed.value
-                      ? MyTheme.accent
-                      : (widget.isOutline
-                          ? Colors.transparent
-                          : MyTheme.button),
+                  color: widget.isOutline
+                      ? Colors.transparent
+                      : pressed.value
+                          ? MyTheme.buttonPressed
+                          : hover.value
+                              ? MyTheme.buttonHover
+                              : MyTheme.button,
                   border: Border.all(
-                    color: pressed.value
-                        ? MyTheme.accent
-                        : hover.value
-                            ? MyTheme.hoverBorder
-                            : (widget.isOutline
-                                ? widget.borderColor ?? MyTheme.border
-                                : MyTheme.button),
+                    color: widget.isOutline
+                        ? (hover.value || pressed.value
+                            ? (widget.borderColor ?? MyTheme.hoverBorder)
+                            : (widget.borderColor ?? MyTheme.border))
+                        : pressed.value
+                            ? MyTheme.buttonPressed
+                            : hover.value
+                                ? MyTheme.buttonHover
+                                : MyTheme.button,
                   ),
                   borderRadius: BorderRadius.circular(widget.radius ?? 5),
                 ),
@@ -131,17 +135,28 @@ class _FixedWidthButtonState extends State<FixedWidthButton> {
             padding: EdgeInsets.all(widget.padding ?? 4.5),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: pressed.value
-                  ? MyTheme.accent
-                  : (widget.isOutline ? Colors.transparent : MyTheme.button),
+              color: widget.isOutline
+                  ? (pressed.value
+                      ? Colors.white.withOpacity(0.18)
+                      : hover.value
+                          ? Colors.white.withOpacity(0.10)
+                          : Colors.transparent)
+                  : pressed.value
+                      ? MyTheme.buttonPressed
+                      : hover.value
+                          ? MyTheme.buttonHover
+                          : MyTheme.button,
               border: Border.all(
-                color: pressed.value
-                    ? MyTheme.accent
-                    : hover.value
-                        ? MyTheme.hoverBorder
-                        : (widget.isOutline
-                            ? widget.borderColor ?? MyTheme.border
-                            : MyTheme.button),
+                color: widget.isOutline
+                    ? (widget.borderColor ??
+                        (hover.value || pressed.value
+                            ? MyTheme.hoverBorder
+                            : MyTheme.border))
+                    : pressed.value
+                        ? MyTheme.buttonPressed
+                        : hover.value
+                            ? MyTheme.buttonHover
+                            : MyTheme.button,
               ),
               borderRadius: BorderRadius.circular(widget.radius ?? 5),
             ),
