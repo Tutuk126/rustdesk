@@ -1234,11 +1234,11 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
 pub const DISPLAY_APP_NAME: &str = "Multinet Remote Desktop";
 pub const DEFAULT_RENDEZVOUS_SERVER: &str = match option_env!("RENDEZVOUS_SERVER") {
     Some(v) => v,
-    None => "TU_DOMINIO_O_IP",
+    None => "",
 };
 pub const DEFAULT_RS_PUB_KEY: &str = match option_env!("RS_PUB_KEY") {
     Some(v) => v,
-    None => "TU_CLAVE_PUBLICA",
+    None => "",
 };
 
 #[inline]
